@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="20.0" style="-fx-background-color: #BEE4D0;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.coursemanagement.controllers.ReportsController">
+    <padding>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+    </padding>
+    <children>
+        <!-- Header -->
+        <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: white; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+            <padding>
+                <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
+            </padding>
+            <children>
+                <VBox spacing="5.0">
+                    <children>
+                        <Label style="-fx-text-fill: #2c3e50;" text="Reports &amp; Analytics">
+                            <font>
+                                <Font name="Arial Bold" size="24.0" />
+                            </font>
+                        </Label>
+                        <Label style="-fx-text-fill: #7f8c8d;" text="Generate enrollment and system reports">
+                            <font>
+                                <Font name="Arial" size="14.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+                <HBox alignment="CENTER_RIGHT" spacing="10.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Button fx:id="backButton" onAction="#handleBack" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5;" text="Back to Dashboard" />
+                    </children>
+                </HBox>
+            </children>
+        </HBox>
+
+        <!-- Chart Controls -->
+        <HBox alignment="CENTER" spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-padding: 20;">
+            <children>
+                <Label text="Chart Type:">
+                    <font>
+                        <Font name="Arial Bold" size="14.0" />
+                    </font>
+                </Label>
+                <ComboBox fx:id="chartTypeComboBox" onAction="#handleChartTypeChange" prefWidth="150.0" />
+                <Button fx:id="refreshButton" onAction="#handleRefresh" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 16;" text="Refresh Data" />
+                <Button fx:id="exportButton" onAction="#handleExport" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 16;" text="Export Report (CSV)" />
+            </children>
+        </HBox>
+
+        <!-- Tab Pane for Reports -->
+        <TabPane fx:id="reportsTabPane" prefHeight="600.0" prefWidth="1000.0" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+            <tabs>
+                <Tab fx:id="studentEnrollmentTab" text="Student Enrollments">
+                    <content>
+                        <VBox alignment="CENTER" spacing="20.0" style="-fx-background-color: white;">
+                            <padding>
+                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                            </padding>
+                            <children>
+                                <Label style="-fx-text-fill: #34495e;" text="Number of courses registered by each student">
+                                    <font>
+                                        <Font name="Arial Bold" size="16.0" />
+                                    </font>
+                                </Label>
+                                <PieChart fx:id="studentPieChart" prefHeight="400.0" prefWidth="600.0" visible="true" />
+                                <BarChart fx:id="studentBarChart" prefHeight="400.0" prefWidth="600.0" visible="false">
+                                    <xAxis>
+                                        <CategoryAxis fx:id="studentCategoryAxis" label="Students" />
+                                    </xAxis>
+                                    <yAxis>
+                                        <NumberAxis fx:id="studentNumberAxis" label="Number of Courses" />
+                                    </yAxis>
+                                </BarChart>
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+
+                <Tab fx:id="coursePopularityTab" text="Course Popularity">
+                    <content>
+                        <VBox alignment="CENTER" spacing="20.0" style="-fx-background-color: white;">
+                            <padding>
+                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                            </padding>
+                            <children>
+                                <Label style="-fx-text-fill: #34495e;" text="Number of students registered for each course">
+                                    <font>
+                                        <Font name="Arial Bold" size="16.0" />
+                                    </font>
+                                </Label>
+                                <PieChart fx:id="coursePieChart" prefHeight="400.0" prefWidth="600.0" visible="true" />
+                                <BarChart fx:id="courseBarChart" prefHeight="400.0" prefWidth="600.0" visible="false">
+                                    <xAxis>
+                                        <CategoryAxis fx:id="courseCategoryAxis" label="Courses" />
+                                    </xAxis>
+                                    <yAxis>
+                                        <NumberAxis fx:id="courseNumberAxis" label="Number of Students" />
+                                    </yAxis>
+                                </BarChart>
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+
+                <Tab fx:id="overviewTab" text="System Overview">
+                    <content>
+                        <VBox alignment="CENTER" spacing="20.0" style="-fx-background-color: white;">
+                            <padding>
+                                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                            </padding>
+                            <children>
+                                <Label style="-fx-text-fill: #2c3e50;" text="Overall System Statistics">
+                                    <font>
+                                        <Font name="Arial Bold" size="18.0" />
+                                    </font>
+                                </Label>
+                                <VBox fx:id="overviewContainer" alignment="CENTER_LEFT" spacing="15.0" style="-fx-background-color: #f8f9fa; -fx-background-radius: 8; -fx-padding: 20;">
+                                    <children>
+                                        <Label fx:id="totalStudentsLabel" style="-fx-text-fill: #2c3e50;" text="Total Registered Students: 0">
+                                            <font>
+                                                <Font name="Arial Bold" size="16.0" />
+                                            </font>
+                                        </Label>
+                                        <Label fx:id="totalCoursesLabel" style="-fx-text-fill: #2c3e50;" text="Total Available Courses: 0">
+                                            <font>
+                                                <Font name="Arial Bold" size="16.0" />
+                                            </font>
+                                        </Label>
+                                        <Label fx:id="totalEnrollmentsLabel" style="-fx-text-fill: #2c3e50;" text="Total Enrollments: 0">
+                                            <font>
+                                                <Font name="Arial Bold" size="16.0" />
+                                            </font>
+                                        </Label>
+                                        <Label fx:id="averageRegistrationsLabel" style="-fx-text-fill: #2c3e50;" text="Average Courses per Student: 0.0">
+                                            <font>
+                                                <Font name="Arial Bold" size="16.0" />
+                                            </font>
+                                        </Label>
+                                        <Label fx:id="mostPopularCourseLabel" style="-fx-text-fill: #27ae60;" text="Most Popular Course: N/A">
+                                            <font>
+                                                <Font name="Arial Bold" size="16.0" />
+                                            </font>
+                                        </Label>
+                                        <Label fx:id="leastPopularCourseLabel" style="-fx-text-fill: #e74c3c;" text="Least Popular Course: N/A">
+                                            <font>
+                                                <Font name="Arial Bold" size="16.0" />
+                                            </font>
+                                        </Label>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </children>
+</VBox>

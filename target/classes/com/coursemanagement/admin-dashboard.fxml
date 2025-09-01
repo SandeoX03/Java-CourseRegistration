@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="30.0" style="-fx-background-color: #eefff8;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.coursemanagement.controllers.AdminDashboardController">
+    <padding>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+    </padding>
+    <children>
+        <!-- Header -->
+        <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: white; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+            <padding>
+                <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
+            </padding>
+            <children>
+                <VBox spacing="5.0">
+                    <children>
+                        <Label fx:id="welcomeLabel" style="-fx-text-fill: #2c3e50;" text="Admin Dashboard">
+                            <font>
+                                <Font name="Arial Bold" size="24.0" />
+                            </font>
+                        </Label>
+                        <Label fx:id="userInfoLabel" style="-fx-text-fill: #7f8c8d;" text="System Administration Panel">
+                            <font>
+                                <Font name="Arial" size="14.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+                <HBox alignment="CENTER_RIGHT" spacing="10.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Button fx:id="logoutButton" onAction="#handleLogout" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5;" text="Logout" />
+                    </children>
+                </HBox>
+            </children>
+        </HBox>
+
+        <!-- Admin Navigation Cards -->
+        <GridPane alignment="CENTER" hgap="30.0" vgap="30.0">
+            <children>
+                <!-- Course Management -->
+                <VBox alignment="CENTER" spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 15, 0, 0, 5); -fx-padding: 30;" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <children>
+                        <Label style="-fx-text-fill: #3498db;" text="📚">
+                            <font>
+                                <Font size="48.0" />
+                            </font>
+                        </Label>
+                        <Label style="-fx-text-fill: #2c3e50;" text="Course Management">
+                            <font>
+                                <Font name="Arial Bold" size="16.0" />
+                            </font>
+                        </Label>
+                        <Label alignment="CENTER" style="-fx-text-fill: #7f8c8d;" text="Add, edit, and delete courses" textAlignment="CENTER" wrapText="true">
+                            <font>
+                                <Font name="Arial" size="12.0" />
+                            </font>
+                        </Label>
+                        <Button fx:id="courseManagementButton" onAction="#handleCourseManagement" prefWidth="150.0" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8;" text="Manage Courses" />
+                    </children>
+                </VBox>
+
+                <!-- User Management -->
+                <VBox alignment="CENTER" spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 15, 0, 0, 5); -fx-padding: 30;" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <children>
+                        <Label style="-fx-text-fill: #27ae60;" text="👥">
+                            <font>
+                                <Font size="48.0" />
+                            </font>
+                        </Label>
+                        <Label style="-fx-text-fill: #2c3e50;" text="User Management">
+                            <font>
+                                <Font name="Arial Bold" size="16.0" />
+                            </font>
+                        </Label>
+                        <Label alignment="CENTER" style="-fx-text-fill: #7f8c8d;" text="Manage student and admin accounts" textAlignment="CENTER" wrapText="true">
+                            <font>
+                                <Font name="Arial" size="12.0" />
+                            </font>
+                        </Label>
+                        <Button fx:id="userManagementButton" onAction="#handleUserManagement" prefWidth="150.0" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8;" text="Manage Users" />
+                    </children>
+                </VBox>
+
+                <!-- Reports & Analytics -->
+                <VBox alignment="CENTER" spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 15, 0, 0, 5); -fx-padding: 30;" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <children>
+                        <Label style="-fx-text-fill: #f39c12;" text="📊">
+                            <font>
+                                <Font size="48.0" />
+                            </font>
+                        </Label>
+                        <Label style="-fx-text-fill: #2c3e50;" text="Reports &amp; Analytics">
+                            <font>
+                                <Font name="Arial Bold" size="16.0" />
+                            </font>
+                        </Label>
+                        <Label alignment="CENTER" style="-fx-text-fill: #7f8c8d;" text="Generate enrollment and system reports" textAlignment="CENTER" wrapText="true">
+                            <font>
+                                <Font name="Arial" size="12.0" />
+                            </font>
+                        </Label>
+                        <Button fx:id="reportsButton" onAction="#handleReports" prefWidth="150.0" style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8;" text="View Reports" />
+                    </children>
+                </VBox>
+
+                <!-- System Overview -->
+                <VBox alignment="CENTER" spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 15, 0, 0, 5); -fx-padding: 30;" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <children>
+                        <Label style="-fx-text-fill: #9b59b6;" text="⚙️">
+                            <font>
+                                <Font size="48.0" />
+                            </font>
+                        </Label>
+                        <Label style="-fx-text-fill: #2c3e50;" text="System Overview">
+                            <font>
+                                <Font name="Arial Bold" size="16.0" />
+                            </font>
+                        </Label>
+                        <VBox alignment="CENTER" spacing="5.0">
+                            <children>
+                                <Label fx:id="totalStudentsLabel" style="-fx-text-fill: #27ae60;" text="Students: 0">
+                                    <font>
+                                        <Font name="Arial Bold" size="14.0" />
+                                    </font>
+                                </Label>
+                                <Label fx:id="totalCoursesLabel" style="-fx-text-fill: #3498db;" text="Courses: 0">
+                                    <font>
+                                        <Font name="Arial Bold" size="14.0" />
+                                    </font>
+                                </Label>
+                                <Label fx:id="totalEnrollmentsLabel" style="-fx-text-fill: #f39c12;" text="Enrollments: 0">
+                                    <font>
+                                        <Font name="Arial Bold" size="14.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </children>
+            <columnConstraints>
+                <ColumnConstraints />
+                <ColumnConstraints />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints />
+                <RowConstraints />
+            </rowConstraints>
+        </GridPane>
+    </children>
+</VBox>

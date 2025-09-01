@@ -1,0 +1,55 @@
+[ {
+  "courseId" : "CS101",
+  "courseName" : "Introduction to Programming",
+  "instructor" : "Dr. Johnson",
+  "credits" : 3,
+  "schedule" : "MWF 9:00-10:00",
+  "description" : "Basic programming concepts using Java",
+  "maxCapacity" : 30,
+  "active" : true
+}, {
+  "courseId" : "CS201",
+  "courseName" : "Data Structures",
+  "instructor" : "Prof. Williams",
+  "credits" : 4,
+  "schedule" : "TTh 11:00-12:30",
+  "description" : "Advanced data structures and algorithms",
+  "maxCapacity" : 25,
+  "active" : true
+}, {
+  "courseId" : "CS301",
+  "courseName" : "Database Systems",
+  "instructor" : "Dr. Brown",
+  "credits" : 3,
+  "schedule" : "MWF 2:00-3:00",
+  "description" : "Database design and SQL programming",
+  "maxCapacity" : 20,
+  "active" : true
+}, {
+  "courseId" : "CS401",
+  "courseName" : "Web Development",
+  "instructor" : "Prof. Davis",
+  "credits" : 3,
+  "schedule" : "TTh 3:30-5:00",
+  "description" : "Modern web development technologies",
+  "maxCapacity" : 25,
+  "active" : true
+}, {
+  "courseId" : "CS501",
+  "courseName" : "Software Engineering",
+  "instructor" : "Dr. Miller",
+  "credits" : 4,
+  "schedule" : "MWF 10:00-11:00",
+  "description" : "Software development lifecycle and methodologies",
+  "maxCapacity" : 20,
+  "active" : true
+}, {
+  "courseId" : "CS601",
+  "courseName" : "Machine Learning",
+  "instructor" : "Prof. Wilson",
+  "credits" : 3,
+  "schedule" : "TTh 1:00-2:30",
+  "description" : "Introduction to machine learning algorithms",
+  "maxCapacity" : 15,
+  "active" : true
+} ]

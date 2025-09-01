@@ -1,0 +1,51 @@
+[ {
+  "username" : "admin",
+  "password" : "admin123",
+  "role" : "ADMIN",
+  "fullName" : "System Administrator",
+  "email" : "admin@university.edu",
+  "program" : null,
+  "semester" : null,
+  "admin" : true,
+  "student" : false
+}, {
+  "username" : "john.doe",
+  "password" : "student123",
+  "role" : "STUDENT",
+  "fullName" : "John Doe",
+  "email" : "john.doe@student.edu",
+  "program" : "Computer Science",
+  "semester" : "Fall 2024",
+  "admin" : false,
+  "student" : true
+}, {
+  "username" : "jane.smith",
+  "password" : "student123",
+  "role" : "STUDENT",
+  "fullName" : "Jane Smith",
+  "email" : "jane.smith@student.edu",
+  "program" : "Information Technology",
+  "semester" : "Fall 2024",
+  "admin" : false,
+  "student" : true
+}, {
+  "username" : "mike.wilson",
+  "password" : "student123",
+  "role" : "STUDENT",
+  "fullName" : "Mike Wilson",
+  "email" : "mike.wilson@student.edu",
+  "program" : "Software Engineering",
+  "semester" : "Spring 2024",
+  "admin" : false,
+  "student" : true
+}, {
+  "username" : "sushant",
+  "password" : "student234",
+  "role" : "STUDENT",
+  "fullName" : "Sushant Tandukar",
+  "email" : "sushant@student.edu",
+  "program" : "Computer Science",
+  "semester" : "Autumn 2023",
+  "admin" : false,
+  "student" : true
+} ]

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="30.0" style="-fx-background-color: #eefcff;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.coursemanagement.controllers.StudentDashboardController">
+    <padding>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+    </padding>
+    <children>
+        <!-- Header -->
+        <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: white; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 2);">
+            <padding>
+                <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
+            </padding>
+            <children>
+                <VBox spacing="5.0">
+                    <children>
+                        <Label fx:id="welcomeLabel" style="-fx-text-fill: #2c3e50;" text="Welcome, Student!">
+                            <font>
+                                <Font name="Arial Bold" size="24.0" />
+                            </font>
+                        </Label>
+                        <Label fx:id="userInfoLabel" style="-fx-text-fill: #7f8c8d;" text="Student Dashboard">
+                            <font>
+                                <Font name="Arial" size="14.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+                <HBox alignment="CENTER_RIGHT" spacing="10.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Button fx:id="logoutButton" onAction="#handleLogout" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5;" text="Logout" />
+                    </children>
+                </HBox>
+            </children>
+        </HBox>
+
+        <!-- Navigation Cards -->
+        <GridPane alignment="CENTER" hgap="30.0" vgap="30.0">
+            <children>
+                <!-- Profile Management -->
+                <VBox alignment="CENTER" spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 15, 0, 0, 5); -fx-padding: 30;" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <children>
+                        <Label style="-fx-text-fill: #3498db;" text="👤">
+                            <font>
+                                <Font size="48.0" />
+                            </font>
+                        </Label>
+                        <Label style="-fx-text-fill: #2c3e50;" text="Profile Management">
+                            <font>
+                                <Font name="Arial Bold" size="16.0" />
+                            </font>
+                        </Label>
+                        <Label alignment="CENTER" style="-fx-text-fill: #7f8c8d;" text="View and edit your personal information" textAlignment="CENTER" wrapText="true">
+                            <font>
+                                <Font name="Arial" size="12.0" />
+                            </font>
+                        </Label>
+                        <Button fx:id="profileButton" onAction="#handleProfile" prefWidth="150.0" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8;" text="Manage Profile" />
+                    </children>
+                </VBox>
+
+                <!-- Course Registration -->
+                <VBox alignment="CENTER" spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 15, 0, 0, 5); -fx-padding: 30;" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <children>
+                        <Label style="-fx-text-fill: #27ae60;" text="📚">
+                            <font>
+                                <Font size="48.0" />
+                            </font>
+                        </Label>
+                        <Label style="-fx-text-fill: #2c3e50;" text="Course Registration">
+                            <font>
+                                <Font name="Arial Bold" size="16.0" />
+                            </font>
+                        </Label>
+                        <Label alignment="CENTER" style="-fx-text-fill: #7f8c8d;" text="Register for available courses" textAlignment="CENTER" wrapText="true">
+                            <font>
+                                <Font name="Arial" size="12.0" />
+                            </font>
+                        </Label>
+                        <Button fx:id="registerButton" onAction="#handleRegister" prefWidth="150.0" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8;" text="Register Courses" />
+                    </children>
+                </VBox>
+
+                <!-- View Enrolled Courses -->
+                <VBox alignment="CENTER" spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 15, 0, 0, 5); -fx-padding: 30;" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <children>
+                        <Label style="-fx-text-fill: #f39c12;" text="📋">
+                            <font>
+                                <Font size="48.0" />
+                            </font>
+                        </Label>
+                        <Label style="-fx-text-fill: #2c3e50;" text="My Courses">
+                            <font>
+                                <Font name="Arial Bold" size="16.0" />
+                            </font>
+                        </Label>
+                        <Label alignment="CENTER" style="-fx-text-fill: #7f8c8d;" text="View and manage your enrolled courses" textAlignment="CENTER" wrapText="true">
+                            <font>
+                                <Font name="Arial" size="12.0" />
+                            </font>
+                        </Label>
+                        <Button fx:id="viewCoursesButton" onAction="#handleViewCourses" prefWidth="150.0" style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 12; -fx-background-radius: 8;" text="View My Courses" />
+                    </children>
+                </VBox>
+
+                <!-- Quick Stats -->
+                <VBox alignment="CENTER" spacing="15.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 15, 0, 0, 5); -fx-padding: 30;" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <children>
+                        <Label style="-fx-text-fill: #9b59b6;" text="📊">
+                            <font>
+                                <Font size="48.0" />
+                            </font>
+                        </Label>
+                        <Label style="-fx-text-fill: #2c3e50;" text="Quick Stats">
+                            <font>
+                                <Font name="Arial Bold" size="16.0" />
+                            </font>
+                        </Label>
+                        <VBox alignment="CENTER" spacing="5.0">
+                            <children>
+                                <Label fx:id="enrolledCoursesLabel" style="-fx-text-fill: #27ae60;" text="Enrolled: 0 courses">
+                                    <font>
+                                        <Font name="Arial Bold" size="14.0" />
+                                    </font>
+                                </Label>
+                                <Label fx:id="totalCreditsLabel" style="-fx-text-fill: #3498db;" text="Total Credits: 0">
+                                    <font>
+                                        <Font name="Arial Bold" size="14.0" />
+                                    </font>
+                                </Label>
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </children>
+            <columnConstraints>
+                <ColumnConstraints />
+                <ColumnConstraints />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints />
+                <RowConstraints />
+            </rowConstraints>
+        </GridPane>
+    </children>
+</VBox>

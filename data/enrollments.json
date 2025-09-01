@@ -1,0 +1,16 @@
+[ {
+  "studentUsername" : "sushant",
+  "courseId" : "CS401",
+  "enrollmentDate" : [ 2025, 8, 3, 13, 1, 32, 91410500 ],
+  "status" : "ENROLLED"
+}, {
+  "studentUsername" : "sushant",
+  "courseId" : "CS501",
+  "enrollmentDate" : [ 2025, 8, 3, 13, 1, 32, 123484400 ],
+  "status" : "ENROLLED"
+}, {
+  "studentUsername" : "sushant",
+  "courseId" : "CS601",
+  "enrollmentDate" : [ 2025, 8, 3, 13, 1, 32, 123484400 ],
+  "status" : "ENROLLED"
+} ]
